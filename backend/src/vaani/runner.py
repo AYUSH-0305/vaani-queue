@@ -227,7 +227,9 @@ class JobRunner:
             if isinstance(status, Wait):
                 return status
             if not status.not_started:
-                return Next(started.state, "It had already started", started.values)
+                # If it has also finished, skip the wait a fresh start gets before its first poll.
+                values = started.values | {"poll_count": int(status.finished)}
+                return Next(started.state, "It had already started", values)
             run.note("in_doubt", "The earlier start did not reach Sarvam. Starting now.")
         result = run.call(
             Bucket.BATCH, lambda client: client.start_job(run.remote_id), billable=True

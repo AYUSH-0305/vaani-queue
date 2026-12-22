@@ -149,6 +149,12 @@ def test_timeout_after_start_does_not_start_twice(service, mock):
     service.finish(job_id)
     assert max(remote["starts"] for remote in mock.stats()["jobs"]) == 1
 
+    moved = {
+        e["state"]: datetime.fromisoformat(e["at"]) for e in service.events(job_id, "transition")
+    }
+    waited = (moved["batch_downloading"] - moved["batch_processing"]).total_seconds()
+    assert waited < 0.3, "Sarvam had already finished, so the usual first wait makes no sense"
+
 
 def test_no_credits_pauses_then_resumes(service, mock):
     mock.set(no_credits=True)
