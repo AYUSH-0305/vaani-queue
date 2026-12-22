@@ -1,0 +1,67 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { enable-cache: true, cache-dependency-glob: backend/uv.lock }
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+
+  test:
+    name: test (${{ matrix.suite }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: core
+            args: --ignore=tests/test_crash.py --ignore=tests/test_chaos.py -n 4
+          - suite: crash
+            args: tests/test_crash.py -n 4
+          - suite: chaos
+            args: tests/test_chaos.py
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: vaani, POSTGRES_PASSWORD: vaani, POSTGRES_DB: vaani }
+        ports: ["15432:5432"]
+        options: --health-cmd "pg_isready -U vaani" --health-interval 2s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["16379:6379"]
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { enable-cache: true, cache-dependency-glob: backend/uv.lock }
+      - run: uv sync --locked
+      - name: Run tests
+        env:
+          CHAOS_REPORT: ${{ github.workspace }}/report/chaos.json
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p ../report
+          uv run pytest -v --durations=10 ${{ matrix.args }} | tee "../report/pytest-${{ matrix.suite }}.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "report-${{ matrix.suite }}", path: report }
