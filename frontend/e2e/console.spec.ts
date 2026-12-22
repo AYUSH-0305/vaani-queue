@@ -152,7 +152,7 @@ test('an empty wallet pauses the queue until someone resumes it', async ({ page 
     'en-IN',
   )
   const url = page.url()
-  await expect(page.getByText('Queue paused', { exact: true })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('region', { name: 'Queue paused' })).toBeVisible({ timeout: 30_000 })
   await shoot(page, 'job-paused')
   await page.goto('/console/system')
   await expect(page.getByText('Still paused.')).toBeVisible()

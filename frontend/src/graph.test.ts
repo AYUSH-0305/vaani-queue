@@ -140,6 +140,12 @@ describe('tellStory', () => {
     expect(tellStory(job([]), START)).toBe('Took 10 s. Nothing went wrong.')
   })
 
+  it('says that a running job is held by a pause', () => {
+    const pause = { reason: 'no_credits', detail: '', raised_at: at(1), resolved_at: null }
+    const running = job([], { finished_at: null, state: 'rest_sending', pauses: [pause] })
+    expect(tellStory(running, START + 5000)).toBe('5.0 s so far. The queue is paused.')
+  })
+
   it('lists what went wrong', () => {
     const story = tellStory(
       job(
