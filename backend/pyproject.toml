@@ -56,7 +56,7 @@ ignore = [
 [tool.mypy]
 strict = true
 mypy_path = "src"
-packages = ["vaani", "mock_sarvam"]
+files = ["src", "benchmark.py"]
 
 [[tool.mypy.overrides]]
 module = ["av.*"]

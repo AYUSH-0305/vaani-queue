@@ -61,6 +61,19 @@ class AudioStore:
             incoming.path.unlink(missing_ok=True)
             return
         incoming.path.replace(target)
+        # Without this a power cut could undo the rename after the job was accepted.
+        for folder in (target.parent, self._root):
+            _sync_folder(folder)
 
     def discard(self, incoming: IncomingFile) -> None:
         incoming.path.unlink(missing_ok=True)
+
+
+def _sync_folder(folder: Path) -> None:
+    if os.name != "posix":  # Windows cannot open a folder to sync it.
+        return
+    handle = os.open(folder, os.O_RDONLY)
+    try:
+        os.fsync(handle)
+    finally:
+        os.close(handle)

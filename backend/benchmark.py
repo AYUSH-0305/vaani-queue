@@ -47,6 +47,7 @@ BUDGET_RUPEES = 80
 GST = 0.18  # The pricing page says GST is extra. 18% is our assumption and is not on that page.
 BATCH_GAP_SECONDS = 3.2  # Batch allows 20 calls a minute on Pay as you go.
 POLL_SECONDS = 6
+REST_MAX_SECONDS = 29.5  # REST refuses longer clips, which would look like an API error here.
 
 
 class Key(BaseSettings):
@@ -353,7 +354,8 @@ def main() -> None:
     client = SarvamClient(http, MODEL, lambda _: None)
     pacer = Pacer(0.05 if args.mock else BATCH_GAP_SECONDS)
     # REST goes one at a time, so its latency holds no waiting of our own making.
-    rest = [clip for clips in sets for clip in clips[: args.rest]]
+    short = [[clip for clip in clips if clip.seconds <= REST_MAX_SECONDS] for clips in sets]
+    rest = [clip for clips in short for clip in clips[: args.rest]]
     batch = [clip for clips in sets for clip in clips[: args.batch]]
     outcomes = measure("rest", rest, client, budget, pacer, workers=1)
     outcomes += measure("batch", batch, client, budget, pacer, workers=4)
