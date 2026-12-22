@@ -352,6 +352,10 @@ td.number {
   text-align: right;
 }
 
+td.number {
+  white-space: nowrap;
+}
+
 thead th {
   color: var(--ink-soft);
   font-stretch: var(--condensed);
@@ -721,33 +725,16 @@ audio {
   margin-bottom: 16px;
 }
 
-meter {
-  display: block;
-  width: 100%;
+.meter {
   height: 12px;
   margin: 4px 0;
-  border: 0;
-  background: var(--sheet);
-  appearance: none;
-}
-
-meter::-webkit-meter-inner-element {
-  display: block;
-  height: 12px;
-}
-
-meter::-webkit-meter-bar {
-  height: 12px;
   border: 1px solid var(--control);
-  border-radius: 0;
   background: var(--sheet);
 }
 
-meter::-webkit-meter-optimum-value {
-  background: var(--line);
-}
-
-meter::-moz-meter-bar {
+.meter span {
+  display: block;
+  height: 100%;
   background: var(--line);
 }
 

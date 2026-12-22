@@ -139,12 +139,16 @@ function BudgetMeter({ budget }: { budget: Budget }) {
       <p>
         <strong>{name}</strong> {budget.per_minute} a minute
       </p>
-      <meter
+      <div
+        className="meter"
+        role="meter"
         aria-label={`${name}: calls available now`}
-        min={0}
-        max={budget.burst}
-        value={budget.available}
-      />
+        aria-valuemin={0}
+        aria-valuemax={budget.burst}
+        aria-valuenow={left}
+      >
+        <span style={{ width: `${String((budget.available / budget.burst) * 100)}%` }} />
+      </div>
       <p>
         {budget.blocked_seconds > 0
           ? `Holding all calls for ${duration(budget.blocked_seconds)} because Sarvam said to slow down`
