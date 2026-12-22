@@ -1,0 +1,16 @@
+# PostgreSQL and Redis for running tests on the host. Data is thrown away.
+name: vaaniq-dev
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: vaani
+      POSTGRES_PASSWORD: vaani
+      POSTGRES_DB: vaani
+    command: postgres -c fsync=off -c max_connections=300
+    tmpfs: /var/lib/postgresql/data
+    ports: ["127.0.0.1:15432:5432"]
+  redis:
+    image: redis:7-alpine
+    command: redis-server --save "" --databases 32
+    ports: ["127.0.0.1:16379:6379"]

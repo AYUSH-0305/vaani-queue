@@ -1,0 +1,69 @@
+[project]
+name = "vaani-queue"
+version = "0.1.0"
+description = "A transcription service on Sarvam AI that does not lose files"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic==1.20.1",
+    "av==19.1.0",
+    "celery[redis]==5.7.0",
+    "fastapi==0.168.4",
+    "httpx==0.29.0",
+    "prometheus-client==0.27.0",
+    "psycopg[binary,pool]==3.3.10",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "python-multipart==0.0.37",
+    "sqlalchemy==2.1.10",
+    "structlog==26.1.0",
+    "uvicorn==0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "celery-types==0.26.0",
+    "jiwer==4.0.0",
+    "mypy==2.5.0",
+    "pyarrow",
+    "pytest==9.2.0",
+    "pytest-xdist==3.9.0",
+    "ruff==0.17.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vaani", "src/mock_sarvam"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "ARG", "C4", "DTZ", "S", "TRY"]
+ignore = [
+    "TRY003", # short messages at the raise site are clearer here than one class per message
+    "RUF001", # Indic text is not an "ambiguous character"
+    "TRY301", # an early raise inside try is often the plainest way to share one cleanup path
+    "S311",   # random is used for jitter and mock data, never for secrets
+]
+
+[tool.ruff.lint.per-file-ignores]
+"migrations/versions/*" = ["E501"]
+"tests/*" = ["S101", "S105", "S106", "S603"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+packages = ["vaani", "mock_sarvam"]
+
+[[tool.mypy.overrides]]
+module = ["av.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+faulthandler_timeout = 60
