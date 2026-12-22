@@ -137,7 +137,7 @@ describe('buildScale', () => {
 
 describe('tellStory', () => {
   it('says so when nothing went wrong', () => {
-    expect(tellStory(job([]), START)).toBe('Done in 10 s. Nothing went wrong.')
+    expect(tellStory(job([]), START)).toBe('Took 10 s. Nothing went wrong.')
   })
 
   it('lists what went wrong', () => {
@@ -152,7 +152,7 @@ describe('tellStory', () => {
       START,
     )
     expect(story).toBe(
-      'Done in 10 s. 1 call to Sarvam failed, it waited 2.0 s across 1 retry, and 1 worker died and another took over.',
+      'Took 10 s. 1 call to Sarvam failed, it waited 2.0 s across 1 retry, and 1 worker died and another took over.',
     )
   })
 })

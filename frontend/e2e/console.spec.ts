@@ -118,8 +118,11 @@ test('each script renders in its own font', async ({ page }) => {
 test('retries, a dead worker, and recovery on one graph', async ({ page }) => {
   await page.goto('/console/faults')
   await saved(page, () =>
-    page.getByRole('group', { name: 'Overloaded (503)' }).getByLabel('Always').check(),
+    page.getByRole('group', { name: 'Overloaded (503)' }).getByLabel('Always').click(),
   )
+  await expect(
+    page.getByRole('group', { name: 'Overloaded (503)' }).getByLabel('Always'),
+  ).toBeChecked()
   await upload(page, 'district-court-hearing-hindi.wav', wav(75, 410), 'hi-IN')
   const url = page.url()
   await expect(page.getByText(/^Attempt 3 failed/)).toBeVisible({ timeout: 60_000 })
@@ -140,7 +143,8 @@ test('retries, a dead worker, and recovery on one graph', async ({ page }) => {
 
 test('an empty wallet pauses the queue until someone resumes it', async ({ page }) => {
   await page.goto('/console/faults')
-  await saved(page, () => page.getByLabel(/Account has no credits/).check())
+  await saved(page, () => page.getByLabel(/Account has no credits/).click())
+  await expect(page.getByLabel(/Account has no credits/)).toBeChecked()
   await upload(
     page,
     'customer-support-call-recording-2026-12-22-bengaluru-koramangala-branch-second-floor-desk-14-final-v2.wav',
@@ -154,7 +158,8 @@ test('an empty wallet pauses the queue until someone resumes it', async ({ page 
   await expect(page.getByText('Still paused.')).toBeVisible()
   await shoot(page, 'system-paused')
   await page.goto('/console/faults')
-  await saved(page, () => page.getByLabel(/Account has no credits/).uncheck())
+  await saved(page, () => page.getByLabel(/Account has no credits/).click())
+  await expect(page.getByLabel(/Account has no credits/)).not.toBeChecked()
   await page.getByRole('button', { name: 'Resume queue' }).click()
   await page.goto(url)
   await expect(done(page)).toBeVisible({ timeout: 30_000 })

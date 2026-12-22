@@ -8,11 +8,14 @@ const ROW = 34
 const TOP = 14
 const LABELS = 104
 const RIGHT = 18
+/** Narrower than this, an eventful graph is unreadable and scrolls sideways instead. */
 const MIN_WIDTH = 560
+const MIN_WIDTH_SIMPLE = 320
+const SIMPLE_SEGMENTS = 6
 
 export function TrainGraph({ job, summary }: { job: JobDetail; summary: string }) {
   const holder = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(MIN_WIDTH)
+  const [available, setAvailable] = useState(MIN_WIDTH)
   const [now, setNow] = useState(() => Date.now())
   const running = job.finished_at === null
 
@@ -20,7 +23,7 @@ export function TrainGraph({ job, summary }: { job: JobDetail; summary: string }
     const element = holder.current
     if (!element) return
     const observer = new ResizeObserver(([entry]) => {
-      if (entry) setWidth(Math.max(MIN_WIDTH, Math.floor(entry.contentRect.width)))
+      if (entry) setAvailable(Math.floor(entry.contentRect.width))
     })
     observer.observe(element)
     return () => {
@@ -39,6 +42,8 @@ export function TrainGraph({ job, summary }: { job: JobDetail; summary: string }
   }, [running])
 
   const graph = buildGraph(job, now)
+  const simple = graph.segments.length <= SIMPLE_SEGMENTS
+  const width = Math.max(simple ? MIN_WIDTH_SIMPLE : MIN_WIDTH, available)
   const scale = buildScale(graph, width - LABELS - RIGHT)
   const x = (time: number) => LABELS + scale(time)
   const y = (row: number) => TOP + row * ROW

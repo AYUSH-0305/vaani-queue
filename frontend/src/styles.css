@@ -649,8 +649,13 @@ audio {
 
 .check {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
+}
+
+.check input {
+  flex: none;
+  margin: 0;
 }
 
 .log {
@@ -770,7 +775,12 @@ section > h2:not(:first-child) {
 }
 
 .wide {
+  align-items: start;
   border-bottom: 0;
+}
+
+.wide input {
+  margin-top: 4px;
 }
 
 .wide .soft {

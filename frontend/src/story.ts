@@ -8,7 +8,7 @@ export function tellStory(job: JobDetail, now: number): string {
   const took = duration(Math.max(0, end - Date.parse(job.created_at)) / 1000)
   const opening =
     job.state === 'completed'
-      ? `Done in ${took}.`
+      ? `Took ${took}.`
       : job.finished_at
         ? `${STATES[job.state].label} after ${took}.`
         : `${STATES[job.state].label}, ${took} so far.`
