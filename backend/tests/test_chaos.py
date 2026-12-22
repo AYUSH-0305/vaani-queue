@@ -16,7 +16,8 @@ from vaani.states import TRANSITIONS, JobState
 from vaani.worker import sweep
 
 JOBS = 200
-INVALID = 5
+# Short clips. A damaged batch file is a different story: see test_pipeline.py.
+INVALID = (1, 2, 3, 5, 6)
 WORKERS = 3
 FAULTS = {
     "rate_limited": 0.10,
@@ -44,8 +45,9 @@ def test_chaos(service, container, mock, start_worker):
 
     with ThreadPoolExecutor(8) as pool:
         jobs = list(pool.map(submit, range(JOBS)))
-    broken = {job["id"] for job in jobs[1 : 1 + INVALID]}
-    for job in jobs[1 : 1 + INVALID]:
+    damaged = [jobs[number] for number in INVALID]
+    broken = {job["id"] for job in damaged}
+    for job in damaged:
         path = container.audio.path_for(service.job(job["id"])["content_sha256"])
         path.write_bytes(b"damaged on disk")
 

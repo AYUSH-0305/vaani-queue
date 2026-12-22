@@ -112,6 +112,16 @@ def test_failed_sarvam_job_is_replaced_then_given_up(service, mock):
     service.finish(job_id)
 
 
+def test_damaged_batch_file_ends_in_dead_letter(service, container):
+    """The docs give no way to tell a bad file from a server fault here, so it is not rejected."""
+    job_id = service.submit(seconds=40)["id"]
+    path = container.audio.path_for(service.job(job_id)["content_sha256"])
+    path.write_bytes(b"not audio")
+    job = service.finish(job_id, state="dead_letter", timeout=40)
+    assert job["error_code"] == "remote_job_failed"
+    assert "Failed to read the file" in job["error_message"]
+
+
 def test_forgotten_sarvam_job_is_replaced(service, mock):
     mock.set(processing_seconds=30, webhook_missing=1)
     job_id = service.submit(seconds=40)["id"]
