@@ -1,7 +1,7 @@
 """Which faults to inject, and how often. Probabilities run from 0 to 1."""
 
 import random
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -18,6 +18,7 @@ class Faults(BaseModel):
     no_credits: bool = False
     slow: Probability = 0
     slow_seconds: Seconds = 5
+    slow_only: Literal["transcribe", "create", "start", "status"] | None = None
     webhook_missing: Probability = 0
     webhook_duplicate: Probability = 0
     webhook_out_of_order: Probability = 0

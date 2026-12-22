@@ -112,10 +112,11 @@ async def _wallet() -> None:
         raise ApiError(402, "insufficient_quota_error", "No credits available.")
 
 
-async def _maybe_slow() -> None:
+async def _maybe_slow(endpoint: str) -> None:
     """Runs after the work is done, so a client that times out has still been served."""
-    if happens(world.faults.slow):
-        await asyncio.sleep(world.faults.slow_seconds)
+    faults = world.faults
+    if faults.slow_only in {None, endpoint} and happens(faults.slow):
+        await asyncio.sleep(faults.slow_seconds)
 
 
 def _measure(audio: bytes) -> float:
@@ -161,7 +162,7 @@ async def transcribe(
     result = await _recognise(audio, language_code, REST_LIMIT_SECONDS)
     world.rest_processed[hashlib.sha256(audio).hexdigest()] += 1
     await asyncio.sleep(world.faults.rest_seconds)
-    await _maybe_slow()
+    await _maybe_slow("transcribe")
     return result
 
 
@@ -213,7 +214,7 @@ async def initiate(body: dict[str, Any]) -> dict[str, Any]:
         will_fail=happens(world.faults.job_fails),
     )
     world.jobs[job.id] = job
-    await _maybe_slow()
+    await _maybe_slow("create")
     return {
         "job_id": job.id,
         "storage_container_type": "Local",
@@ -271,14 +272,14 @@ async def start(job_id: str) -> dict[str, Any]:
         job.state = "Running"
         job.updated_at = _now()
         world.spawn(_process(job))
-    await _maybe_slow()
+    await _maybe_slow("start")
     return _status(job)
 
 
 @app.get("/speech-to-text/job/v1/{job_id}/status", dependencies=[Depends(_gate)])
 async def status(job_id: str) -> dict[str, Any]:
     job = _find(job_id)
-    await _maybe_slow()
+    await _maybe_slow("status")
     return _status(job)
 
 

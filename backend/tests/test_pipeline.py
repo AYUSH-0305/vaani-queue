@@ -126,7 +126,7 @@ def test_forgotten_sarvam_job_is_replaced(service, mock):
 
 def test_timeout_after_start_does_not_start_twice(service, mock):
     """The start works but its answer is lost. The status check must catch it."""
-    mock.set(slow=1, slow_seconds=2.5, webhook_missing=1, processing_seconds=1)
+    mock.set(slow=1, slow_seconds=2.5, slow_only="start", webhook_missing=1, processing_seconds=1)
     job_id = service.submit(seconds=40)["id"]
     service.pump(
         lambda: any(

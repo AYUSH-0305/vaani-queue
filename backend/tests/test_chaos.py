@@ -109,7 +109,9 @@ def test_chaos(service, container, mock, start_worker):
     for event in events:
         if event.kind == "transition" and "previous" in event.data:
             assert event.state in TRANSITIONS[JobState(event.data["previous"])]
-    completions = Counter(e.job_id for e in events if e.kind == "transition" and e.state == "completed")
+    completions = Counter(
+        e.job_id for e in events if e.kind == "transition" and e.state == "completed"
+    )
     assert set(completions.values()) == {1}
 
     stats = mock.stats()
