@@ -24,7 +24,6 @@ dev = [
     "celery-types==0.26.0",
     "jiwer==4.0.0",
     "mypy==2.5.0",
-    "pyarrow",
     "pytest==9.2.0",
     "pytest-xdist==3.9.0",
     "ruff==0.17.8",
@@ -65,4 +64,5 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra"
