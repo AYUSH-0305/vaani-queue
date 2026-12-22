@@ -1,0 +1,185 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/runner/work/vaani-queue/vaani-queue/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/vaani-queue/vaani-queue/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: xdist-3.9.0, anyio-4.16.0
+created: 4/4 workers
+4 workers [80 items]
+
+scheduling tests via LoadScheduling
+
+tests/test_api.py::test_repeat_upload_returns_the_same_job 
+tests/test_api.py::test_list_filters 
+tests/test_limiter.py::test_worst_minute_stays_within_the_limit[1] 
+tests/test_benchmark.py::test_normalising_drops_punctuation_but_keeps_vowel_signs 
+[gw2] [  1%] PASSED tests/test_benchmark.py::test_normalising_drops_punctuation_but_keeps_vowel_signs 
+tests/test_benchmark.py::test_error_rates 
+[gw2] [  2%] PASSED tests/test_benchmark.py::test_error_rates 
+tests/test_benchmark.py::test_summary_counts_failures_and_leaves_them_out_of_latency 
+[gw2] [  3%] PASSED tests/test_benchmark.py::test_summary_counts_failures_and_leaves_them_out_of_latency 
+tests/test_benchmark.py::test_budget_is_remembered_between_runs 
+[gw2] [  5%] PASSED tests/test_benchmark.py::test_budget_is_remembered_between_runs 
+tests/test_limiter.py::test_several_worker_processes_share_one_budget 
+[gw3] [  6%] PASSED tests/test_limiter.py::test_worst_minute_stays_within_the_limit[1] 
+tests/test_limiter.py::test_worst_minute_stays_within_the_limit[2] 
+[gw3] [  7%] PASSED tests/test_limiter.py::test_worst_minute_stays_within_the_limit[2] 
+tests/test_limiter.py::test_worst_minute_stays_within_the_limit[20] 
+[gw3] [  8%] PASSED tests/test_limiter.py::test_worst_minute_stays_within_the_limit[20] 
+tests/test_limiter.py::test_worst_minute_stays_within_the_limit[150] 
+[gw3] [ 10%] PASSED tests/test_limiter.py::test_worst_minute_stays_within_the_limit[150] 
+tests/test_limiter.py::test_worst_minute_stays_within_the_limit[4000] 
+[gw3] [ 11%] PASSED tests/test_limiter.py::test_worst_minute_stays_within_the_limit[4000] 
+tests/test_pipeline.py::test_route_boundary[29.6-batch] 
+[gw3] [ 12%] PASSED tests/test_pipeline.py::test_route_boundary[29.6-batch] 
+[gw0] [ 13%] PASSED tests/test_api.py::test_repeat_upload_returns_the_same_job 
+tests/test_pipeline.py::test_retry_after_is_honoured 
+tests/test_api.py::test_other_language_is_another_job 
+[gw0] [ 15%] PASSED tests/test_api.py::test_other_language_is_another_job 
+tests/test_api.py::test_identical_requests_at_once_make_one_job 
+[gw1] [ 16%] PASSED tests/test_api.py::test_list_filters 
+tests/test_api.py::test_unknown_job 
+[gw1] [ 17%] PASSED tests/test_api.py::test_unknown_job 
+tests/test_api.py::test_health_and_metrics 
+[gw0] [ 18%] PASSED tests/test_api.py::test_identical_requests_at_once_make_one_job 
+tests/test_api.py::test_bad_uploads 
+[gw0] [ 20%] PASSED tests/test_api.py::test_bad_uploads 
+tests/test_api.py::test_audio_can_be_played_back_and_sought 
+[gw1] [ 21%] PASSED tests/test_api.py::test_health_and_metrics 
+tests/test_api.py::test_uploading_again_repairs_a_damaged_copy 
+[gw0] [ 22%] PASSED tests/test_api.py::test_audio_can_be_played_back_and_sought 
+tests/test_pipeline.py::test_manual_retry_reuses_the_stored_sarvam_job 
+[gw1] [ 23%] PASSED tests/test_api.py::test_uploading_again_repairs_a_damaged_copy 
+tests/test_api.py::test_upload_is_accepted_while_redis_is_down 
+[gw3] [ 25%] PASSED tests/test_pipeline.py::test_retry_after_is_honoured 
+tests/test_pipeline.py::test_429_holds_back_other_jobs_too 
+[gw0] [ 26%] PASSED tests/test_pipeline.py::test_manual_retry_reuses_the_stored_sarvam_job 
+tests/test_pipeline.py::test_only_dead_letters_can_be_retried 
+[gw0] [ 27%] PASSED tests/test_pipeline.py::test_only_dead_letters_can_be_retried 
+tests/test_pipeline.py::test_validation_error_is_not_retried 
+[gw0] [ 28%] PASSED tests/test_pipeline.py::test_validation_error_is_not_retried 
+tests/test_pipeline.py::test_failed_sarvam_job_is_replaced_then_given_up 
+[gw3] [ 30%] PASSED tests/test_pipeline.py::test_429_holds_back_other_jobs_too 
+tests/test_pipeline.py::test_exhausted_retries_go_to_dead_letter_and_can_be_retried 
+[gw0] [ 31%] PASSED tests/test_pipeline.py::test_failed_sarvam_job_is_replaced_then_given_up 
+tests/test_pipeline.py::test_damaged_batch_file_ends_in_dead_letter 
+[gw2] [ 32%] PASSED tests/test_limiter.py::test_several_worker_processes_share_one_budget 
+tests/test_limiter.py::test_block_stops_everyone_then_lifts 
+[gw3] [ 33%] PASSED tests/test_pipeline.py::test_exhausted_retries_go_to_dead_letter_and_can_be_retried 
+tests/test_spend.py::test_cap_holds_when_workers_reserve_together 
+[gw2] [ 35%] PASSED tests/test_limiter.py::test_block_stops_everyone_then_lifts 
+tests/test_limiter.py::test_new_work_leaves_room_for_work_in_progress 
+[gw3] [ 36%] PASSED tests/test_spend.py::test_cap_holds_when_workers_reserve_together 
+tests/test_spend.py::test_returned_seconds_can_be_used_again 
+[gw2] [ 37%] PASSED tests/test_limiter.py::test_new_work_leaves_room_for_work_in_progress 
+tests/test_pipeline.py::test_short_clip_uses_rest 
+[gw3] [ 38%] PASSED tests/test_spend.py::test_returned_seconds_can_be_used_again 
+tests/test_spend.py::test_zero_minutes_allows_nothing 
+[gw3] [ 40%] PASSED tests/test_spend.py::test_zero_minutes_allows_nothing 
+tests/test_units.py::test_every_active_state_can_be_dead_lettered 
+[gw3] [ 41%] PASSED tests/test_units.py::test_every_active_state_can_be_dead_lettered 
+tests/test_units.py::test_steps_cannot_be_skipped_or_reversed[batch_creating-batch_processing] 
+[gw3] [ 42%] PASSED tests/test_units.py::test_steps_cannot_be_skipped_or_reversed[batch_creating-batch_processing] 
+tests/test_units.py::test_steps_cannot_be_skipped_or_reversed[batch_processing-batch_starting] 
+[gw3] [ 43%] PASSED tests/test_units.py::test_steps_cannot_be_skipped_or_reversed[batch_processing-batch_starting] 
+tests/test_units.py::test_steps_cannot_be_skipped_or_reversed[dead_letter-completed] 
+[gw3] [ 45%] PASSED tests/test_units.py::test_steps_cannot_be_skipped_or_reversed[dead_letter-completed] 
+tests/test_units.py::test_every_state_is_active_or_terminal 
+[gw3] [ 46%] PASSED tests/test_units.py::test_every_state_is_active_or_terminal 
+tests/test_units.py::test_backoff_grows_and_is_capped 
+[gw3] [ 47%] PASSED tests/test_units.py::test_backoff_grows_and_is_capped 
+tests/test_units.py::test_backoff_never_beats_retry_after 
+[gw3] [ 48%] PASSED tests/test_units.py::test_backoff_never_beats_retry_after 
+tests/test_units.py::test_retry_after_formats 
+[gw3] [ 50%] PASSED tests/test_units.py::test_retry_after_formats 
+tests/test_units.py::test_errors_are_sorted_as_documented[400-invalid_request_error-invalid] 
+[gw3] [ 51%] PASSED tests/test_units.py::test_errors_are_sorted_as_documented[400-invalid_request_error-invalid] 
+tests/test_units.py::test_errors_are_sorted_as_documented[422-unprocessable_entity_error-invalid] 
+[gw3] [ 52%] PASSED tests/test_units.py::test_errors_are_sorted_as_documented[422-unprocessable_entity_error-invalid] 
+tests/test_units.py::test_errors_are_sorted_as_documented[402-insufficient_quota_error-pause] 
+[gw3] [ 53%] PASSED tests/test_units.py::test_errors_are_sorted_as_documented[402-insufficient_quota_error-pause] 
+tests/test_units.py::test_errors_are_sorted_as_documented[403-invalid_api_key_error-pause] 
+[gw3] [ 55%] PASSED tests/test_units.py::test_errors_are_sorted_as_documented[403-invalid_api_key_error-pause] 
+tests/test_units.py::test_errors_are_sorted_as_documented[429-rate_limit_exceeded_error-retry] 
+[gw3] [ 56%] PASSED tests/test_units.py::test_errors_are_sorted_as_documented[429-rate_limit_exceeded_error-retry] 
+tests/test_units.py::test_errors_are_sorted_as_documented[429-seat_budget_exhausted_error-pause] 
+[gw3] [ 57%] PASSED tests/test_units.py::test_errors_are_sorted_as_documented[429-seat_budget_exhausted_error-pause] 
+tests/test_units.py::test_errors_are_sorted_as_documented[500-internal_server_error-retry] 
+[gw3] [ 58%] PASSED tests/test_units.py::test_errors_are_sorted_as_documented[500-internal_server_error-retry] 
+tests/test_units.py::test_errors_are_sorted_as_documented[502-model_call_failed-retry] 
+[gw3] [ 60%] PASSED tests/test_units.py::test_errors_are_sorted_as_documented[502-model_call_failed-retry] 
+tests/test_units.py::test_errors_are_sorted_as_documented[503-model_overloaded-retry] 
+[gw3] [ 61%] PASSED tests/test_units.py::test_errors_are_sorted_as_documented[503-model_overloaded-retry] 
+tests/test_units.py::test_error_without_json_body 
+[gw3] [ 62%] PASSED tests/test_units.py::test_error_without_json_body 
+tests/test_units.py::test_partially_completed_with_no_output_counts_as_failed 
+[gw3] [ 63%] PASSED tests/test_units.py::test_partially_completed_with_no_output_counts_as_failed 
+tests/test_units.py::test_probe 
+[gw3] [ 65%] PASSED tests/test_units.py::test_probe 
+tests/test_units.py::test_probe_refuses_what_is_not_audio[] 
+[gw3] [ 66%] PASSED tests/test_units.py::test_probe_refuses_what_is_not_audio[] 
+tests/test_units.py::test_probe_refuses_what_is_not_audio[hello] 
+[gw3] [ 67%] PASSED tests/test_units.py::test_probe_refuses_what_is_not_audio[hello] 
+tests/test_units.py::test_probe_refuses_what_is_not_audio[RIFF$\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00@\x1f\x00\x00@\x1f\x00\x00\x01\x00\x08\x00data\x00\x00\x00\x00] 
+[gw3] [ 68%] PASSED tests/test_units.py::test_probe_refuses_what_is_not_audio[RIFF$\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00@\x1f\x00\x00@\x1f\x00\x00\x01\x00\x08\x00data\x00\x00\x00\x00] 
+tests/test_units.py::test_bad_webhook_tokens[None] 
+[gw3] [ 70%] PASSED tests/test_units.py::test_bad_webhook_tokens[None] 
+tests/test_units.py::test_bad_webhook_tokens[] 
+[gw3] [ 71%] PASSED tests/test_units.py::test_bad_webhook_tokens[] 
+tests/test_units.py::test_bad_webhook_tokens[wrong] 
+[gw3] [ 72%] PASSED tests/test_units.py::test_bad_webhook_tokens[wrong] 
+tests/test_units.py::test_empty_expected_token_accepts_nothing 
+[gw3] [ 73%] PASSED tests/test_units.py::test_empty_expected_token_accepts_nothing 
+tests/test_units.py::test_default_settings_cannot_reach_sarvam 
+[gw3] [ 75%] PASSED tests/test_units.py::test_default_settings_cannot_reach_sarvam 
+tests/test_units.py::test_real_mode_needs_a_key 
+[gw3] [ 76%] PASSED tests/test_units.py::test_real_mode_needs_a_key 
+tests/test_webhooks.py::test_token_is_required 
+[gw0] [ 77%] PASSED tests/test_pipeline.py::test_damaged_batch_file_ends_in_dead_letter 
+tests/test_units.py::test_finished_jobs_never_move[completed] 
+[gw0] [ 78%] PASSED tests/test_units.py::test_finished_jobs_never_move[completed] 
+tests/test_units.py::test_finished_jobs_never_move[rejected] 
+[gw0] [ 80%] PASSED tests/test_units.py::test_finished_jobs_never_move[rejected] 
+tests/test_units.py::test_steps_cannot_be_skipped_or_reversed[queued-completed] 
+[gw0] [ 81%] PASSED tests/test_units.py::test_steps_cannot_be_skipped_or_reversed[queued-completed] 
+tests/test_webhooks.py::test_duplicate_and_out_of_order_webhooks 
+[gw3] [ 82%] PASSED tests/test_webhooks.py::test_token_is_required 
+tests/test_webhooks.py::test_missing_webhook_is_covered_by_polling 
+[gw2] [ 83%] PASSED tests/test_pipeline.py::test_short_clip_uses_rest 
+tests/test_pipeline.py::test_long_file_uses_batch 
+[gw2] [ 85%] PASSED tests/test_pipeline.py::test_long_file_uses_batch 
+tests/test_pipeline.py::test_route_boundary[29.5-rest] 
+[gw2] [ 86%] PASSED tests/test_pipeline.py::test_route_boundary[29.5-rest] 
+tests/test_webhooks.py::test_unknown_job_is_accepted_and_ignored 
+[gw2] [ 87%] PASSED tests/test_webhooks.py::test_unknown_job_is_accepted_and_ignored 
+tests/test_webhooks.py::test_webhook_during_a_poll_is_not_lost 
+[gw0] [ 88%] PASSED tests/test_webhooks.py::test_duplicate_and_out_of_order_webhooks 
+tests/test_webhooks.py::test_late_webhook_changes_nothing 
+[gw3] [ 90%] PASSED tests/test_webhooks.py::test_missing_webhook_is_covered_by_polling 
+tests/test_webhooks.py::test_forged_completion_cannot_finish_a_job 
+[gw2] [ 91%] PASSED tests/test_webhooks.py::test_webhook_during_a_poll_is_not_lost 
+[gw3] [ 92%] PASSED tests/test_webhooks.py::test_forged_completion_cannot_finish_a_job 
+[gw1] [ 93%] PASSED tests/test_api.py::test_upload_is_accepted_while_redis_is_down 
+tests/test_pipeline.py::test_forgotten_sarvam_job_is_replaced 
+[gw1] [ 95%] PASSED tests/test_pipeline.py::test_forgotten_sarvam_job_is_replaced 
+tests/test_pipeline.py::test_timeout_after_start_does_not_start_twice 
+[gw0] [ 96%] PASSED tests/test_webhooks.py::test_late_webhook_changes_nothing 
+[gw1] [ 97%] PASSED tests/test_pipeline.py::test_timeout_after_start_does_not_start_twice 
+tests/test_pipeline.py::test_no_credits_pauses_then_resumes 
+[gw1] [ 98%] PASSED tests/test_pipeline.py::test_no_credits_pauses_then_resumes 
+tests/test_pipeline.py::test_work_already_at_sarvam_finishes_during_a_pause 
+[gw1] [100%] PASSED tests/test_pipeline.py::test_work_already_at_sarvam_finishes_during_a_pause 
+
+============================= slowest 10 durations =============================
+6.93s call     tests/test_api.py::test_upload_is_accepted_while_redis_is_down
+3.29s call     tests/test_limiter.py::test_several_worker_processes_share_one_budget
+3.08s call     tests/test_webhooks.py::test_late_webhook_changes_nothing
+2.18s call     tests/test_pipeline.py::test_timeout_after_start_does_not_start_twice
+1.59s call     tests/test_webhooks.py::test_missing_webhook_is_covered_by_polling
+1.54s call     tests/test_webhooks.py::test_webhook_during_a_poll_is_not_lost
+1.51s call     tests/test_pipeline.py::test_manual_retry_reuses_the_stored_sarvam_job
+1.34s call     tests/test_pipeline.py::test_no_credits_pauses_then_resumes
+1.25s call     tests/test_webhooks.py::test_forged_completion_cannot_finish_a_job
+1.20s call     tests/test_pipeline.py::test_exhausted_retries_go_to_dead_letter_and_can_be_retried
+============================= 80 passed in 15.00s ==============================

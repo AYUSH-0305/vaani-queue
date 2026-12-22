@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/runner/work/vaani-queue/vaani-queue/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/vaani-queue/vaani-queue/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, xdist-3.9.0
+collecting ... collected 1 item
+
+tests/test_chaos.py::test_chaos PASSED                                   [100%]
+
+============================= slowest 10 durations =============================
+11.15s call     tests/test_chaos.py::test_chaos
+0.43s setup    tests/test_chaos.py::test_chaos
+0.04s teardown tests/test_chaos.py::test_chaos
+============================== 1 passed in 11.64s ==============================

@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/runner/work/vaani-queue/vaani-queue/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/vaani-queue/vaani-queue/backend
+configfile: pyproject.toml
+plugins: xdist-3.9.0, anyio-4.16.0
+created: 4/4 workers
+4 workers [14 items]
+
+scheduling tests via LoadScheduling
+
+tests/test_crash.py::test_worker_killed[queued:before] 
+tests/test_crash.py::test_worker_killed[batch_creating:after] 
+tests/test_crash.py::test_worker_killed[rest_sending:after] 
+tests/test_crash.py::test_worker_killed[batch_created:after] 
+[gw1] [  7%] PASSED tests/test_crash.py::test_worker_killed[rest_sending:after] 
+tests/test_crash.py::test_worker_killed[batch_creating:before] 
+[gw0] [ 14%] PASSED tests/test_crash.py::test_worker_killed[queued:before] 
+[gw2] [ 21%] PASSED tests/test_crash.py::test_worker_killed[batch_creating:after] 
+tests/test_crash.py::test_worker_killed[rest_sending:before] 
+tests/test_crash.py::test_worker_killed[batch_created:before] 
+[gw3] [ 28%] PASSED tests/test_crash.py::test_worker_killed[batch_created:after] 
+tests/test_crash.py::test_worker_killed[batch_uploaded:before] 
+[gw1] [ 35%] PASSED tests/test_crash.py::test_worker_killed[batch_creating:before] 
+tests/test_crash.py::test_worker_killed[batch_starting:before] 
+[gw0] [ 42%] PASSED tests/test_crash.py::test_worker_killed[rest_sending:before] 
+tests/test_crash.py::test_worker_killed[batch_starting:after] 
+[gw2] [ 50%] PASSED tests/test_crash.py::test_worker_killed[batch_created:before] 
+tests/test_crash.py::test_worker_killed[batch_processing:before] 
+[gw3] [ 57%] PASSED tests/test_crash.py::test_worker_killed[batch_uploaded:before] 
+tests/test_crash.py::test_worker_killed[batch_processing:after] 
+[gw1] [ 64%] PASSED tests/test_crash.py::test_worker_killed[batch_starting:before] 
+tests/test_crash.py::test_worker_killed[batch_downloading:before] 
+[gw0] [ 71%] PASSED tests/test_crash.py::test_worker_killed[batch_starting:after] 
+tests/test_crash.py::test_worker_killed[batch_downloading:after] 
+[gw2] [ 78%] PASSED tests/test_crash.py::test_worker_killed[batch_processing:before] 
+[gw3] [ 85%] PASSED tests/test_crash.py::test_worker_killed[batch_processing:after] 
+[gw1] [ 92%] PASSED tests/test_crash.py::test_worker_killed[batch_downloading:before] 
+[gw0] [100%] PASSED tests/test_crash.py::test_worker_killed[batch_downloading:after] 
+
+============================= slowest 10 durations =============================
+3.41s call     tests/test_crash.py::test_worker_killed[batch_created:after]
+3.39s call     tests/test_crash.py::test_worker_killed[queued:before]
+3.38s call     tests/test_crash.py::test_worker_killed[batch_creating:after]
+3.11s call     tests/test_crash.py::test_worker_killed[rest_sending:after]
+2.90s call     tests/test_crash.py::test_worker_killed[batch_processing:after]
+2.88s call     tests/test_crash.py::test_worker_killed[batch_processing:before]
+2.80s call     tests/test_crash.py::test_worker_killed[batch_uploaded:before]
+2.79s call     tests/test_crash.py::test_worker_killed[batch_created:before]
+2.71s call     tests/test_crash.py::test_worker_killed[batch_starting:before]
+2.69s call     tests/test_crash.py::test_worker_killed[batch_starting:after]
+============================= 14 passed in 13.47s ==============================

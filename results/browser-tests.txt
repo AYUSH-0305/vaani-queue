@@ -1,0 +1,11 @@
+Running 7 tests using 1 worker
+
+  ✓  1 e2e/console.spec.ts:75:1 › empty console (1.2s)
+  ✓  2 e2e/console.spec.ts:81:1 › a failure is shown and repeats are recognised (1.9s)
+  ✓  3 e2e/console.spec.ts:98:1 › each script renders in its own font (7.2s)
+  ✓  4 e2e/console.spec.ts:118:1 › retries, a dead worker, and recovery on one graph (26.4s)
+  ✓  5 e2e/console.spec.ts:144:1 › an empty wallet pauses the queue until someone resumes it (6.2s)
+  ✓  6 e2e/console.spec.ts:168:1 › job list on both sizes (1.2s)
+  ✓  7 e2e/console.spec.ts:176:1 › the service going away is reported (3.9s)
+
+  7 passed (48.8s)

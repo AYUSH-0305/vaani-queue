@@ -1,0 +1,34 @@
+{
+  "seed": 7,
+  "faults": {
+    "rate_limited": 0.1,
+    "retry_after_seconds": 0.1,
+    "overloaded": 0.1,
+    "slow": 0.02,
+    "slow_seconds": 2.5,
+    "webhook_missing": 0.3,
+    "webhook_duplicate": 0.3,
+    "webhook_out_of_order": 0.3,
+    "webhook_late": 0.2,
+    "webhook_late_seconds": 1,
+    "job_fails": 0.1
+  },
+  "jobs": 200,
+  "final_states": {
+    "completed": 195,
+    "rejected": 5
+  },
+  "jobs_lost": 0,
+  "wrong_transcripts": 0,
+  "workers": 3,
+  "workers_killed": 2,
+  "leases_recovered": 6,
+  "retries": 96,
+  "webhooks_received": 63,
+  "queue_pauses": 1,
+  "manual_retries_from_dead_letter": 0,
+  "sarvam_calls": 530,
+  "sarvam_jobs_started_twice": 0,
+  "rest_clips_processed_more_than_once": 3,
+  "seconds": 11.1
+}

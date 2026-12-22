@@ -1,0 +1,7 @@
+ RUN  v5.1.2 /home/runner/work/vaani-queue/vaani-queue/frontend
+ ✓ src/graph.test.ts (10 tests) 32ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Duration  224ms (transform 55%, tests 30%, import 11%, worker 3%)
+✓ 156 modules transformed.
+✓ built in 207ms
