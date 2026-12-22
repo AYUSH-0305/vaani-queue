@@ -1,3 +1,4 @@
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 
 from sqlalchemy import text
@@ -77,3 +78,11 @@ def test_health_and_metrics(service):
     metrics = service.http.get("/metrics").text
     assert 'vaani_jobs{state="completed"} 1.0' in metrics
     assert "vaani_queue_paused 0.0" in metrics
+
+
+def test_uploading_again_repairs_a_damaged_copy(service, container):
+    service.submit()
+    path = container.audio.path_for(hashlib.sha256(make_wav(2)).hexdigest())
+    path.write_bytes(b"damaged")
+    service.submit()
+    assert path.read_bytes() == make_wav(2)

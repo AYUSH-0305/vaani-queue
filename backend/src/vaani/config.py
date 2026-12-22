@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     backoff_base_seconds: float = 1.0
     backoff_max_seconds: float = 60.0
     http_timeout_seconds: float = 60.0
-    lease_seconds: float = 30.0
+    lease_seconds: float = 15.0
     poll_first_seconds: float = 10.0
     poll_max_seconds: float = 30.0
     processing_deadline_seconds: float = 3600.0

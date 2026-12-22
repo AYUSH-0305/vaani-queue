@@ -56,7 +56,8 @@ class AudioStore:
         """
         target = self.path_for(incoming.sha256)
         target.parent.mkdir(parents=True, exist_ok=True)
-        if target.exists():
+        # A copy of the wrong size is damaged; uploading the file again repairs it.
+        if target.exists() and target.stat().st_size == incoming.size_bytes:
             incoming.path.unlink(missing_ok=True)
             return
         incoming.path.replace(target)
