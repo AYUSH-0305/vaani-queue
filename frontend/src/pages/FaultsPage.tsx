@@ -55,7 +55,9 @@ export function FaultsPage() {
 
   if (query.isPending) return <p className="soft">Loading faults</p>
   if (!query.data) return <Problem error={query.error} />
-  const { faults, crash_points, armed } = query.data
+  const { crash_points, armed } = query.data
+  // Show the choice at once. If saving fails, the control falls back to what the server has.
+  const faults = { ...query.data.faults, ...(save.isPending && save.variables) }
   const set = (change: Partial<Faults>) => {
     save.mutate({ ...faults, ...change })
   }

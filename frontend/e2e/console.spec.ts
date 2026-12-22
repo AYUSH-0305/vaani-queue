@@ -60,8 +60,15 @@ async function upload(page: Page, name: string, audio: Buffer, language: string)
 }
 
 const done = (page: Page) => page.locator('.story').getByText('Done', { exact: true })
-const pick = (page: Page, fault: string, amount: string) =>
-  page.getByRole('group', { name: fault }).getByLabel(amount).check()
+
+/** Leaving the page too early would cancel the save. */
+async function saved(page: Page, change: () => Promise<void>) {
+  const reply = page.waitForResponse(
+    (r) => r.url().endsWith('/mock/faults') && r.request().method() === 'PUT',
+  )
+  await change()
+  expect((await reply).ok()).toBe(true)
+}
 
 test.describe.configure({ mode: 'serial' })
 
@@ -110,7 +117,9 @@ test('each script renders in its own font', async ({ page }) => {
 
 test('retries, a dead worker, and recovery on one graph', async ({ page }) => {
   await page.goto('/console/faults')
-  await pick(page, 'Overloaded (503)', 'Always')
+  await saved(page, () =>
+    page.getByRole('group', { name: 'Overloaded (503)' }).getByLabel('Always').check(),
+  )
   await upload(page, 'district-court-hearing-hindi.wav', wav(75, 410), 'hi-IN')
   const url = page.url()
   await expect(page.getByText(/^Attempt 3 failed/)).toBeVisible({ timeout: 60_000 })
@@ -120,7 +129,7 @@ test('retries, a dead worker, and recovery on one graph', async ({ page }) => {
   await page.getByRole('button', { name: 'Set the trap' }).click()
   await expect(page.getByText('Waiting to kill a worker')).toBeVisible()
   await shoot(page, 'faults')
-  await page.getByRole('button', { name: 'Clear all faults' }).click()
+  await saved(page, () => page.getByRole('button', { name: 'Clear all faults' }).click())
 
   await page.goto(url)
   await expect(done(page)).toBeVisible({ timeout: 120_000 })
@@ -131,7 +140,7 @@ test('retries, a dead worker, and recovery on one graph', async ({ page }) => {
 
 test('an empty wallet pauses the queue until someone resumes it', async ({ page }) => {
   await page.goto('/console/faults')
-  await page.getByLabel(/Account has no credits/).check()
+  await saved(page, () => page.getByLabel(/Account has no credits/).check())
   await upload(
     page,
     'customer-support-call-recording-2026-12-22-bengaluru-koramangala-branch-second-floor-desk-14-final-v2.wav',
@@ -145,7 +154,7 @@ test('an empty wallet pauses the queue until someone resumes it', async ({ page 
   await expect(page.getByText('Still paused.')).toBeVisible()
   await shoot(page, 'system-paused')
   await page.goto('/console/faults')
-  await page.getByLabel(/Account has no credits/).uncheck()
+  await saved(page, () => page.getByLabel(/Account has no credits/).uncheck())
   await page.getByRole('button', { name: 'Resume queue' }).click()
   await page.goto(url)
   await expect(done(page)).toBeVisible({ timeout: 30_000 })
