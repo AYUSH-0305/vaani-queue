@@ -100,13 +100,15 @@ def test_chaos(service, container, mock, start_worker):
         events = list(session.scalars(select(JobEvent).order_by(JobEvent.id)))
 
     assert len(rows) == JOBS
+    wrong = 0
     for row in rows:
         if str(row.id) in broken:
             assert row.state == JobState.REJECTED
             continue
         assert row.state == JobState.COMPLETED
         expected = transcript_for(row.content_sha256, "hi-IN", row.duration_seconds)[1]
-        assert row.transcript == expected, "a job must never receive another file's transcript"
+        wrong += row.transcript != expected
+    assert wrong == 0, "a job must never receive another file's transcript"
 
     for event in events:
         if event.kind == "transition" and "previous" in event.data:
@@ -127,7 +129,7 @@ def test_chaos(service, container, mock, start_worker):
             "jobs": JOBS,
             "final_states": dict(Counter(row.state for row in rows)),
             "jobs_lost": JOBS - len(rows),
-            "wrong_transcripts": 0,
+            "wrong_transcripts": wrong,
             "workers": WORKERS,
             "workers_killed": kills,
             "leases_recovered": kinds["recovered"],

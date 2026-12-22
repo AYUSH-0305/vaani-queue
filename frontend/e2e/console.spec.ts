@@ -89,15 +89,17 @@ test('a failure is shown and repeats are recognised', async ({ page }) => {
 })
 
 test('each script renders in its own font', async ({ page }) => {
-  for (const [name, language, font] of [
-    ['clinic-reminder-tamil.wav', 'ta-IN', 'Anek Tamil Variable'],
-    ['market-prices-telugu.wav', 'te-IN', 'Anek Telugu Variable'],
-    ['road-closure-bengali.wav', 'bn-IN', 'Anek Bangla Variable'],
+  for (const [name, language, font, script] of [
+    ['clinic-reminder-tamil.wav', 'ta-IN', 'Anek Tamil Variable', /\p{Script=Tamil}+/u],
+    ['market-prices-telugu.wav', 'te-IN', 'Anek Telugu Variable', /\p{Script=Telugu}+/u],
+    ['road-closure-bengali.wav', 'bn-IN', 'Anek Bangla Variable', /\p{Script=Bengali}+/u],
   ] as const) {
     await upload(page, name, wav(12, 200 + name.length * 9), language)
     const transcript = page.locator('.transcript')
     await expect(transcript).toHaveAttribute('lang', language, { timeout: 30_000 })
-    const text = await transcript.innerText()
+    // Spaces and punctuation come from the Latin font, so ask only about the script itself.
+    const text = script.exec(await transcript.innerText())?.[0]
+    if (!text) throw new Error(`No ${language} letters in the transcript`)
     // Browsers fetch a font only once text needs it, so this may take a moment.
     await expect
       .poll(() => page.evaluate(([f, t]) => document.fonts.check(`20px "${f}"`, t), [font, text]))
