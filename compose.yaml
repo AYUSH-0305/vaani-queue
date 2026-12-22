@@ -1,0 +1,78 @@
+name: vaaniq
+
+x-app: &app
+  image: vaaniq-app
+  build: .
+  restart: unless-stopped
+  environment: &env
+    DATABASE_URL: postgresql+psycopg://vaani:vaani@postgres:5432/vaani
+    REDIS_URL: redis://redis:6379/0
+    AUDIO_DIR: /data/audio
+    MOCK_BASE_URL: http://mock-sarvam:9000
+    CONSOLE_DIR: /app/console
+    MAX_REAL_AUDIO_MINUTES: ${MAX_REAL_AUDIO_MINUTES:-0}
+    SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+    WEBHOOK_TOKEN: ${WEBHOOK_TOKEN:-change-me}
+    WEBHOOK_URL: ${WEBHOOK_URL-http://api:8000/webhooks/sarvam}
+    REST_REQUESTS_PER_MINUTE: ${REST_REQUESTS_PER_MINUTE:-150}
+    BATCH_REQUESTS_PER_MINUTE: ${BATCH_REQUESTS_PER_MINUTE:-20}
+  volumes: [audio:/data/audio]
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+    redis: { condition: service_healthy }
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: vaani, POSTGRES_PASSWORD: vaani, POSTGRES_DB: vaani }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: pg_isready -U vaani
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: redis-cli ping
+      interval: 2s
+      retries: 30
+
+  migrate:
+    <<: *app
+    restart: "no"
+    command: alembic upgrade head
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  mock-sarvam:
+    <<: *app
+    command: uvicorn mock_sarvam.app:app --host 0.0.0.0 --port 9000
+    volumes: []
+
+  api:
+    <<: *app
+    # The API has no login, so it is published on this machine only.
+    ports: ["127.0.0.1:18000:8000"]
+    healthcheck:
+      test: python -c "import urllib.request as u; u.urlopen('http://localhost:8000/readyz')"
+      interval: 3s
+      retries: 20
+
+  worker:
+    <<: *app
+    command: >
+      celery -A vaani.worker worker --pool=threads --concurrency=8 --loglevel=INFO
+      --without-gossip --without-mingle
+    environment: { <<: *env, WORKER_METRICS_PORT: 9100 }
+    deploy: { replicas: 2 }
+
+  beat:
+    <<: *app
+    command: celery -A vaani.worker beat --loglevel=WARNING --schedule /tmp/beat
+
+volumes:
+  pgdata:
+  audio:
