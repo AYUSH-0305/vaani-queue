@@ -98,9 +98,10 @@ test('each script renders in its own font', async ({ page }) => {
     const transcript = page.locator('.transcript')
     await expect(transcript).toHaveAttribute('lang', language, { timeout: 30_000 })
     const text = await transcript.innerText()
-    expect(
-      await page.evaluate(([f, t]) => document.fonts.check(`20px "${f}"`, t), [font, text]),
-    ).toBe(true)
+    // Browsers fetch a font only once text needs it, so this may take a moment.
+    await expect
+      .poll(() => page.evaluate(([f, t]) => document.fonts.check(`20px "${f}"`, t), [font, text]))
+      .toBe(true)
     await shoot(page, `transcript-${language}`)
   }
 })

@@ -853,6 +853,12 @@ section > h2:not(:first-child) {
     flex-basis: 100%;
   }
 
+  .views button {
+    flex: 1 1 auto;
+    padding-inline: 6px;
+    font-stretch: var(--condensed);
+  }
+
   .filters > label {
     flex: 1 1 130px;
     min-width: 0;
