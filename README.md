@@ -95,7 +95,9 @@ In the same chaos run, 3 short clips were processed more than once. That is the 
   before the id is saved, that id is gone. It has no audio and was never started. Sarvam documents no
   idempotency key or job list for speech-to-text, so this gap cannot be closed from here.
 - **Never run against the real API.** The mock was written from the documentation, so anything the
-  documentation leaves out or gets wrong will show up only with a real key.
+  documentation leaves out or gets wrong will show up only with a real key. The first thing to check is
+  whether a batch job can be `Pending` before it is started. If so, a worker that dies just before
+  `start` leaves the job waiting an hour before it reaches the dead letter.
 - **Batch is slow to scale.** A file needs about 5 calls, so 20 calls a minute allows roughly 4 long
   files a minute. Grouping files into one Sarvam job is not built.
 - **No login.** Compose publishes the service on `127.0.0.1` only. Do not expose it as it is.

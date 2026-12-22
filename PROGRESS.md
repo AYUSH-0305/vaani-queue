@@ -13,6 +13,8 @@
 - Run the benchmark once there is a key, then fill in BENCHMARKS.md with 2 or 3 findings no stronger
   than the sample allows.
 
+- With a key, also check whether an unstarted batch job can be `Pending` (see `docs/sarvam-api-notes.md`).
+
 ## Blocked
 - Nothing else
 

@@ -53,6 +53,10 @@ Page URLs are shortened: `G` = `https://docs.sarvam.ai/api/api-guides-tutorials/
 - **No endpoint lists batch jobs.** The spec has only initiate, upload, start, status and download, so
   an id lost before it was saved cannot be found again.
 - **Whether `start` is safe to call twice.** Status is read before a repeated start.
+- **What `Accepted` and `Pending` mean for STT.** Both are listed, neither is explained. We read
+  `Accepted` as "start has not reached Sarvam" and everything else as started. If `Pending` can also
+  mean "not started", a worker that dies just before `start` leaves a job that waits for its one-hour
+  deadline and then goes to the dead letter. Guessing the other way could start, and bill, a job twice.
 - **Whether an initiated but never started job costs anything.** Price is per minute of audio, and such
   a job has none, so probably not. The docs do not say so outright.
 - **Webhook retries.** No page states whether a failed delivery is retried. Polling covers it.
