@@ -1,4 +1,7 @@
 import hashlib
+import os
+import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from sqlalchemy import text
@@ -86,3 +89,31 @@ def test_uploading_again_repairs_a_damaged_copy(service, container):
     path.write_bytes(b"damaged")
     service.submit()
     assert path.read_bytes() == make_wav(2)
+
+
+_UPLOAD_WITHOUT_REDIS = """
+import sys
+from fastapi.testclient import TestClient
+from vaani.api import app
+client = TestClient(app)
+reply = client.post("/jobs", files={"file": ("a.wav", open(sys.argv[1], "rb"))})
+print(reply.status_code, client.get("/readyz").status_code, reply.json()["id"])
+"""
+
+
+def test_upload_is_accepted_while_redis_is_down(service, tmp_path):
+    clip = tmp_path / "a.wav"
+    clip.write_bytes(make_wav(2))
+    reply = subprocess.run(
+        [sys.executable, "-c", _UPLOAD_WITHOUT_REDIS, str(clip)],
+        env={**os.environ, "REDIS_URL": "redis://127.0.0.1:1/0"},
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert reply.returncode == 0, reply.stderr
+    created, ready, job_id = reply.stdout.split()
+    assert (created, ready) == ("201", "503")
+    # No message was ever sent. The sweep finds the job in PostgreSQL.
+    service.finish(job_id)
