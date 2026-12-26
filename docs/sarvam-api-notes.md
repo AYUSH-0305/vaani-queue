@@ -46,6 +46,12 @@ Page URLs are shortened: `G` = `https://docs.sarvam.ai/api/api-guides-tutorials/
 | Diarization | FAQ: "+20%"; pricing page: Rs 0.59 against Rs 0.49 | Not used. |
 | Unknown job id | `not_found_error` is 404 in general; STT job endpoints return 400 (`S/errors-troubleshooting`) | Both mean "remote job is gone". |
 
+## Seen with a real key, not in the docs
+
+- **Voice Agents keys do not work here.** A key starting `sk_samvaad_` got `403 invalid_api_key_error`,
+  the same answer as no key. Create the key at `https://indus.sarvam.ai/key-management`.
+- **A batch `job_id` looks like `YYYYMMDD_<uuid>`.** Any other shape gets a 400.
+
 ## Not documented, and what follows from that
 
 - **No idempotency key on STT.** Document AI submit endpoints accept `Idempotency-Key`
@@ -54,9 +60,11 @@ Page URLs are shortened: `G` = `https://docs.sarvam.ai/api/api-guides-tutorials/
   an id lost before it was saved cannot be found again.
 - **Whether `start` is safe to call twice.** Status is read before a repeated start.
 - **What `Accepted` and `Pending` mean for STT.** Both are listed, neither is explained. We read
-  `Accepted` as "start has not reached Sarvam" and everything else as started. If `Pending` can also
-  mean "not started", a worker that dies just before `start` leaves a job that waits for its one-hour
-  deadline and then goes to the dead letter. Guessing the other way could start, and bill, a job twice.
+  `Accepted` as "start has not reached Sarvam" and everything else as started. One real job on
+  26 December 2026 agreed: `Accepted` when created, after the upload and 10 s later, then `Pending` in
+  the answer to `start` (`results/benchmark/job-states.jsonl`, from `backend/job_states.py`). That is
+  one job, not a promise from Sarvam. If `Pending` could also mean "not started", a worker that dies
+  just before `start` would leave a job waiting for its one-hour deadline, then the dead letter.
 - **Whether an initiated but never started job costs anything.** Price is per minute of audio, and such
   a job has none, so probably not. The docs do not say so outright.
 - **Webhook retries.** No page states whether a failed delivery is retried. Polling covers it.

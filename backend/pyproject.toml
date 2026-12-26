@@ -56,7 +56,7 @@ ignore = [
 [tool.mypy]
 strict = true
 mypy_path = "src"
-files = ["src", "benchmark.py"]
+files = ["src", "benchmark.py", "job_states.py"]
 
 [[tool.mypy.overrides]]
 module = ["av.*"]

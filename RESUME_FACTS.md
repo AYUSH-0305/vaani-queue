@@ -1,6 +1,6 @@
 # Resume facts
 
-Every number is from GitHub Actions run 51170167335 (commit `d58ccd9`) against the **mock** server.
+Every number in this first table is from GitHub Actions run 51170167335 (commit `d58ccd9`) against the **mock** server.
 Say "against a mock of Sarvam's API" whenever you use one. Commands run inside `backend/` unless noted.
 
 | Claim | Exact number | Command that proves it | File |
@@ -18,6 +18,19 @@ Say "against a mock of Sarvam's API" whenever you use one. Commands run inside `
 
 Retry, kill and recovery counts change from run to run. If you quote them, quote this run.
 
+## Real Sarvam API
+
+One run on 26 December 2026, `saaras:v4`, FLEURS clips. Command, from the repo root (it spends credits
+and replaces the saved files): `uv run --project backend python backend/benchmark.py`
+
+| Claim | Exact number | File |
+|---|---|---|
+| Calls that succeeded | 140 of 140: 100 REST, 40 batch | `results/benchmark/summary.json` |
+| REST latency, one request at a time | p50 0.419 s, p95 0.693 s, 100 clips | same |
+| Character error rate, 25 REST clips each | Bengali 2.08%, Hindi 2.36%, Telugu 2.47%, Tamil 8.22% | same |
+| Word error rate, 25 REST clips each | Hindi 7.53%, Bengali 9.61%, Telugu 15.46%, Tamil 20.45% | same |
+| A batch job is `Accepted` until `start`, then `Pending` | 1 job, `backend/job_states.py` | `results/benchmark/job-states.jsonl` |
+
 ## Lines you could use
 
 - Built a fault-tolerant transcription service for Sarvam AI's speech-to-text API (FastAPI, PostgreSQL,
@@ -25,12 +38,16 @@ Retry, kill and recovery counts change from run to run. If you quote them, quote
   against a mock API, with workers killed and credits running out, no job was lost.
 - Tested recovery by killing a real worker process at 14 points in the job's life. All 14 jobs were
   finished by another worker, and no batch job was started twice.
+- Benchmarked Sarvam's speech-to-text API on 100 short clips in four Indian languages: p50 0.42 s, p95
+  0.69 s, no errors, with word and character error rates and confidence intervals.
 - Designed an operator's console (React, TypeScript) that draws each job's failures and recovery as one graph.
 
 ## Do not claim
 
-- **Any speed, error rate or accuracy of Sarvam's API.** Not measured.
-- **That it was used with the real Sarvam API**, or in production, or by users.
+- **That the queue or its crash recovery ran against the real Sarvam API**, in production or for users.
+  Only the API client did, in the benchmark.
+- **64 s as Sarvam's batch latency.** That is mostly our own waiting for the 20-calls-a-minute limit.
+- **That Sarvam is better at one language than another**, or never fails. The sample is too small.
 - **"Exactly once".** REST is at least once: 3 clips were processed more than once in the chaos run.
 - **"Never loses a file"** without "in tests". Losing the disk or the database loses jobs.
 - **A throughput figure.** The chaos test took 11.1 s, but against a mock with short clips and test settings.

@@ -1,0 +1,6 @@
+{"step": "created, no file", "state": "Accepted", "seconds": 0.5}
+{"step": "file uploaded, not started", "state": "Accepted", "seconds": 1.1}
+{"step": "still not started, 10 s later", "state": "Accepted", "seconds": 11.4}
+{"step": "answer to start", "state": "Pending", "seconds": 11.9}
+{"step": "after start", "state": "Pending", "seconds": 12.0}
+{"step": "after start", "state": "Completed", "seconds": 16.2}

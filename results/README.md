@@ -1,6 +1,6 @@
 # Raw results
 
-All files come from GitHub Actions run
+All files except `benchmark/` come from GitHub Actions run
 [51170167335](https://github.com/AYUSH-0305/vaani-queue/actions/runs/51170167335) on commit `d58ccd9`,
 against the mock Sarvam server.
 
@@ -18,4 +18,11 @@ The seed fixes the chaos test's own choices, not the timing between processes. C
 and recovered leases therefore differ from run to run. The checks do not: no job lost, no wrong
 transcript, no batch job started twice.
 
-`benchmark/` appears here once `backend/benchmark.py` has been run with a key. It has not been run.
+## `benchmark/`: the real Sarvam API
+
+Run on 26 December 2026 from a home computer, with a key in `.env`. Both commands run from the repo root.
+
+| File | Command |
+|---|---|
+| `budget.json`, `raw.jsonl`, `summary.json` | `uv run --project backend python backend/benchmark.py` |
+| `job-states.jsonl` | `uv run --project backend python backend/job_states.py` |

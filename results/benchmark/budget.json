@@ -1,0 +1,10 @@
+{
+  "read_at": "2026-12-26T13:05:33+00:00",
+  "source": "https://docs.sarvam.ai/api/getting-started/pricing.md",
+  "price_rupees_per_minute": 0.49,
+  "gst_assumed": 0.18,
+  "budget_rupees": 80,
+  "free_credits_rupees": 100.0,
+  "calculation": "floor(min(80, 100) / (0.49 * 1.18))",
+  "max_real_audio_minutes": 138
+}

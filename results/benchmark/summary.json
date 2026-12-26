@@ -1,0 +1,117 @@
+{
+  "run_at": "2026-12-26T13:17:15+00:00",
+  "target": "api.sarvam.ai",
+  "model": "saaras:v4",
+  "dataset": "google/fleurs test split at 70bb2e84b976b7e960aa89f1c648e09c59f894dd, first clips in archive order",
+  "audio_minutes_sent_all_runs": 33.37,
+  "results": {
+    "rest": {
+      "calls": 100,
+      "errors": 0,
+      "error_rate": 0.0,
+      "latency_p50_seconds": 0.419,
+      "latency_p95_seconds": 0.693,
+      "audio_seconds": 1305.0,
+      "accuracy": {
+        "bn-IN": {
+          "clips": 25,
+          "wer": 0.0961,
+          "wer_95_interval": [
+            0.0705,
+            0.1234
+          ],
+          "cer": 0.0208,
+          "clips_without_digits": 20,
+          "wer_without_digits": 0.098
+        },
+        "hi-IN": {
+          "clips": 25,
+          "wer": 0.0753,
+          "wer_95_interval": [
+            0.0437,
+            0.1081
+          ],
+          "cer": 0.0236,
+          "clips_without_digits": 19,
+          "wer_without_digits": 0.0801
+        },
+        "ta-IN": {
+          "clips": 25,
+          "wer": 0.2045,
+          "wer_95_interval": [
+            0.1228,
+            0.3187
+          ],
+          "cer": 0.0822,
+          "clips_without_digits": 17,
+          "wer_without_digits": 0.2022
+        },
+        "te-IN": {
+          "clips": 25,
+          "wer": 0.1546,
+          "wer_95_interval": [
+            0.0928,
+            0.211
+          ],
+          "cer": 0.0247,
+          "clips_without_digits": 22,
+          "wer_without_digits": 0.1288
+        }
+      }
+    },
+    "batch": {
+      "calls": 40,
+      "errors": 0,
+      "error_rate": 0.0,
+      "latency_p50_seconds": 63.981,
+      "latency_p95_seconds": 67.299,
+      "audio_seconds": 490.5,
+      "accuracy": {
+        "bn-IN": {
+          "clips": 10,
+          "wer": 0.101,
+          "wer_95_interval": [
+            0.0705,
+            0.1371
+          ],
+          "cer": 0.0182,
+          "clips_without_digits": 8,
+          "wer_without_digits": 0.1043
+        },
+        "hi-IN": {
+          "clips": 10,
+          "wer": 0.0449,
+          "wer_95_interval": [
+            0.018,
+            0.0748
+          ],
+          "cer": 0.0104,
+          "clips_without_digits": 8,
+          "wer_without_digits": 0.0507
+        },
+        "ta-IN": {
+          "clips": 10,
+          "wer": 0.3313,
+          "wer_95_interval": [
+            0.1538,
+            0.5862
+          ],
+          "cer": 0.1714,
+          "clips_without_digits": 6,
+          "wer_without_digits": 0.3766
+        },
+        "te-IN": {
+          "clips": 10,
+          "wer": 0.1716,
+          "wer_95_interval": [
+            0.0902,
+            0.2316
+          ],
+          "cer": 0.0178,
+          "clips_without_digits": 9,
+          "wer_without_digits": 0.1418
+        }
+      }
+    }
+  }
+}

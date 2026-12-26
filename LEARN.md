@@ -95,6 +95,7 @@ Read them in this order. All are in `backend/src/vaani/` unless noted.
 | `mock_sarvam/` | A pretend Sarvam that can misbehave on demand. |
 | `backend/tests/` | `test_crash.py` and `test_chaos.py` are the most interesting. |
 | `backend/benchmark.py` | Measures the real API. Needs a key. |
+| `backend/job_states.py` | Records the states one real batch job goes through. Needs a key. |
 | `frontend/src/graph.ts` | Turns a job's events into the lines of the graph. |
 | `frontend/e2e/console.spec.ts` | Breaks the whole running system through a browser. |
 
